@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>3TM Unit 4 Vocabulary by Mr.Emil. A. A — Level B2</title>
+<style>
+  :root{
+    --bg:#f7fbff;
+    --card:#ffffff;
+    --primary:#2b6cb0;
+    --accent:#ffb703;
+    --good:#2f9e44;
+    --bad:#d00000;
+    --text:#1f2937;
+    --muted:#6b7280;
+  }
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: linear-gradient(180deg, #eaf4ff 0%, #fef9f3 100%);
+    color:var(--text);
+  }
+  header{
+    padding:16px 20px;
+    background:linear-gradient(90deg, #2b6cb0, #3b82f6);
+    color:#fff;
+    position:sticky; top:0; z-index:10;
+    box-shadow:0 6px 16px rgba(0,0,0,.12);
+  }
+  .title{
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  }
+  .title h1{
+    font-size:20px; margin:0; font-weight:700;
+  }
+  .badge{
+    background:#fff2; border:1px solid #fff5; color:#fff;
+    padding:6px 10px; border-radius:999px; font-size:12px;
+  }
+  .stats{
+    display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;
+  }
+  .stat{
+    background:#fff1; border:1px solid #fff3; padding:6px 10px; border-radius:10px; font-size:13px;
+  }
+  .container{
+    max-width:980px; margin:24px auto; padding:0 16px;
+  }
+  .card{
+    background:var(--card);
+    border-radius:16px;
+    box-shadow:0 10px 24px rgba(0,0,0,.08);
+    overflow:hidden;
+  }
+  .question-head{
+    display:flex; align-items:center; gap:16px;
+    padding:16px 16px 0 16px;
+  }
+  .q-index{
+    background:var(--primary); color:#fff; padding:8px 12px; border-radius:10px; font-weight:700;
+  }
+  .q-text{
+    font-size:18px; font-weight:600;
+  }
+  .art-wrap{
+    display:flex; align-items:center; justify-content:center;
+    padding:12px; background:#f8fafc;
+  }
+  .options{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:16px;
+  }
+  .option{
+    display:flex; align-items:center; gap:10px;
+    background:#f9fbff; border:2px solid transparent;
+    padding:12px; border-radius:12px; cursor:pointer;
+    transition:.15s ease;
+  }
+  .option:hover{transform:translateY(-1px); box-shadow:0 6px 14px rgba(0,0,0,.06)}
+  .option.correct{border-color:var(--good); background:#ecfdf5}
+  .option.wrong{border-color:var(--bad); background:#fff5f5}
+  .opt-letter{
+    width:28px; height:28px; border-radius:50%;
+    display:grid; place-items:center; font-weight:700;
+    background:#e2e8f0; color:#111827;
+  }
+  .feedback{
+    padding:12px 16px; border-top:1px dashed #e5e7eb; display:flex; align-items:center; gap:10px;
+  }
+  .feedback.good{color:var(--good)}
+  .feedback.bad{color:var(--bad)}
+  .controls{
+    display:flex; justify-content:space-between; align-items:center; padding:16px; border-top:1px solid #f1f5f9;
+    background:#fcfdff;
+  }
+  .btn{
+    background:var(--primary); color:#fff; border:none; border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer;
+    box-shadow:0 6px 14px rgba(43,108,176,.25);
+  }
+  .btn.secondary{background:#0ea5e9}
+  .btn.ghost{background:#fff; color:var(--primary); border:2px solid var(--primary)}
+  .progress{
+    height:10px; background:#e5e7eb; border-radius:999px; overflow:hidden; margin:0 16px;
+  }
+  .bar{height:100%; width:0%; background:linear-gradient(90deg, #22c55e, #84cc16)}
+  .grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;
+  }
+  .pill{
+    background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:10px 12px; display:flex; align-items:center; gap:8px;
+  }
+  .pill .label{font-weight:700; color:#334155}
+  .pill .value{color:#0f172a}
+  .hidden{display:none}
+  .center{display:flex; align-items:center; justify-content:center}
+  .big{
+    font-size:22px; font-weight:800; color:#0f172a;
+  }
+  .confetti{
+    position:fixed; inset:0; pointer-events:none;
+  }
+  /* Cartoon icon style */
+  .svg-icon{width:120px; height:120px}
+  footer{
+    text-align:center; color:var(--muted); padding:24px 12px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="title">
+    <h1>3TM Unit 4 Vocabulary by Mr.Emil. A. A</h1>
+    <span class="badge">Level B2</span>
+    <span class="badge">30 MCQs</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong>Time:</strong> <span id="time">00:00</span></div>
+    <div class="stat"><strong>Score:</strong> <span id="score">0</span> / <span id="total">30</span></div>
+    <div class="stat"><strong>Streak:</strong> <span id="streak">0</span></div>
+    <div class="stat"><strong>Accuracy:</strong> <span id="accuracy">0%</span></div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card" id="card">
+    <div class="question-head">
+      <div class="q-index" id="qIndex">Q1/30</div>
+      <div class="q-text" id="qText">Loading question…</div>
+    </div>
+
+    <div class="art-wrap" id="artWrap">
+      <!-- Cartoon SVG injected here -->
+    </div>
+
+    <div class="options" id="options">
+      <!-- Options injected here -->
+    </div>
+
+    <div class="feedback hidden" id="feedback"></div>
+
+    <div class="controls">
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <div class="progress" style="flex:1">
+        <div class="bar" id="bar"></div>
+      </div>
+      <button class="btn" id="nextBtn">Next</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="pill"><span class="label">Marks:</span> <span class="value" id="marks">0</span></div>
+    <div class="pill"><span class="label">Time bonus:</span> <span class="value" id="bonus">0</span></div>
+  </div>
+
+  <div class="card hidden" id="summary">
+    <div class="center" style="padding:24px; flex-direction:column; gap:10px">
+      <div class="big">Quiz Summary</div>
+      <div><strong>Final score:</strong> <span id="finalScore">0</span> / 30</div>
+      <div><strong>Total time:</strong> <span id="finalTime">00:00</span></div>
+      <div><strong>Accuracy:</strong> <span id="finalAcc">0%</span></div>
+      <div><strong>Longest streak:</strong> <span id="finalStreak">0</span></div>
+      <div style="margin-top:12px">
+        <button class="btn secondary" id="playAgain">Play again</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<canvas class="confetti" id="confetti"></canvas>
+
+<footer>
+  Made with care for curious minds — keep going, you’ve got this.
+</footer>
+
+<script>
+/* ---------------------------
+   Data: 30 MCQs (2 per word)
+---------------------------- */
+const WORDS = [
+  "knowledge","inspired","stumble","manoeuvre","visualize",
+  "essentially","achievement","catapulted","apply","memorized",
+  "dull","associate","pantry","benefit","sundial"
+];
+
+const QUESTIONS = [
+  // knowledge
+  {word:"knowledge", prompt:"Choose the best definition of 'knowledge'.", correct:"Information, understanding, or skill gained through experience or education", distractors:["A casual guess without evidence","A temporary feeling of excitement","A physical ability to run fast"], art:"book"},
+  {word:"knowledge", prompt:"Which sentence uses 'knowledge' correctly?", correct:"Her knowledge of history helped her explain the event clearly.", distractors:["He knowledge the door before leaving.","They were knowledge to the concert.","We knowledge the cake with candles."], art:"book"},
+
+  // inspired
+  {word:"inspired", prompt:"What does 'inspired' most nearly mean?", correct:"Filled with motivation or creativity", distractors:["Forced to do something unwillingly","Confused and uncertain","Physically exhausted"], art:"bulb"},
+  {word:"inspired", prompt:"Pick the sentence that uses 'inspired' correctly.", correct:"The speech inspired the team to work harder.", distractors:["She inspired the door open with a key.","They inspired the cake in the oven.","He inspired the bus at the station."], art:"bulb"},
+
+  // stumble
+  {word:"stumble", prompt:"The word 'stumble' means…", correct:"To trip or momentarily lose balance", distractors:["To sprint at full speed","To speak perfectly without pause","To plan carefully in advance"], art:"shoe"},
+  {word:"stumble", prompt:"Choose the correct usage of 'stumble'.", correct:"I might stumble over my words when I’m nervous.", distractors:["We stumble the homework every day.","She stumble the marathon in record time.","They stumble the painting beautifully."], art:"shoe"},
+
+  // manoeuvre
+  {word:"manoeuvre", prompt:"What is a 'manoeuvre'?", correct:"A planned movement or strategy to achieve a goal", distractors:["An accidental mistake","A loud argument","A random guess"], art:"steer"},
+  {word:"manoeuvre", prompt:"Select the sentence that uses 'manoeuvre' correctly.", correct:"The driver performed a tight manoeuvre to park the car.", distractors:["He manoeuvre the cake with sugar.","They manoeuvre the song loudly.","She manoeuvre the homework quickly."], art:"steer"},
+
+  // visualize
+  {word:"visualize", prompt:"To 'visualize' is to…", correct:"Form a mental image of something", distractors:["Forget details intentionally","Speak in a monotone voice","Measure with a ruler"], art:"eye"},
+  {word:"visualize", prompt:"Which sentence uses 'visualize' correctly?", correct:"Try to visualize the steps before you start.", distractors:["Visualize the cake in the oven by tasting it.","We visualize the homework by running.","He visualize the bus by shouting."], art:"eye"},
+
+  // essentially
+  {word:"essentially", prompt:"What does 'essentially' mean?", correct:"Basically; in essence", distractors:["Rarely; by chance","Loudly; with noise","Physically; with force"], art:"core"},
+  {word:"essentially", prompt:"Choose the correct usage of 'essentially'.", correct:"The two plans are essentially the same.", distractors:["She essentially the door open.","They essentially the cake.","He essentially the bus."], art:"core"},
+
+  // achievement
+  {word:"achievement", prompt:"An 'achievement' is…", correct:"A successful result gained through effort", distractors:["A sudden accident","A minor complaint","A random event"], art:"trophy"},
+  {word:"achievement", prompt:"Pick the sentence that uses 'achievement' correctly.", correct:"Finishing the project on time was a major achievement.", distractors:["He achievement the door.","They achievement the cake.","We achievement the bus."], art:"trophy"},
+
+  // catapulted
+  {word:"catapulted", prompt:"'Catapulted' most nearly means…", correct:"Propelled suddenly and forcefully forward", distractors:["Moved slowly and carefully","Stopped completely","Turned around quietly"], art:"launch"},
+  {word:"catapulted", prompt:"Choose the correct usage of 'catapulted'.", correct:"The video catapulted her into fame overnight.", distractors:["He catapulted the homework gently.","They catapulted the cake slowly.","We catapulted the bus calmly."], art:"launch"},
+
+  // apply
+  {word:"apply", prompt:"To 'apply' means…", correct:"To put something into use or make a formal request", distractors:["To remove completely","To ignore intentionally","To forget quickly"], art:"hand"},
+  {word:"apply", prompt:"Select the sentence that uses 'apply' correctly.", correct:"You can apply this method to different problems.", distractors:["We apply the cake by eating.","He apply the bus by shouting.","They apply the door by sleeping."], art:"hand"},
+
+  // memorized
+  {word:"memorized", prompt:"'Memorized' means…", correct:"Learned by heart; able to recall exactly", distractors:["Forgotten quickly","Guessed randomly","Written messily"], art:"brain"},
+  {word:"memorized", prompt:"Choose the correct usage of 'memorized'.", correct:"She memorized all the formulas for the exam.", distractors:["He memorized the cake by baking.","They memorized the bus by painting.","We memorized the door by closing."], art:"brain"},
+
+  // dull
+  {word:"dull", prompt:"'Dull' most nearly means…", correct:"Not interesting; lacking brightness or sharpness", distractors:["Extremely exciting","Perfectly sharp","Very musical"], art:"cloud"},
+  {word:"dull", prompt:"Pick the sentence that uses 'dull' correctly.", correct:"The lecture was dull and hard to follow.", distractors:["The knife was dull and cut easily.","The party was dull and everyone danced.","The colors were dull and very bright."], art:"cloud"},
+
+  // associate
+  {word:"associate", prompt:"To 'associate' is to…", correct:"Connect ideas or people in your mind", distractors:["Separate permanently","Erase completely","Measure precisely"], art:"link"},
+  {word:"associate", prompt:"Choose the correct usage of 'associate'.", correct:"Many people associate summer with holidays.", distractors:["We associate the cake by sleeping.","He associate the bus by shouting.","They associate the door by closing."], art:"link"},
+
+  // pantry
+  {word:"pantry", prompt:"A 'pantry' is…", correct:"A small room or cupboard for storing food", distractors:["A tool for measuring weight","A device for heating water","A type of outdoor bench"], art:"pantry"},
+  {word:"pantry", prompt:"Pick the sentence that uses 'pantry' correctly.", correct:"The flour is in the pantry next to the fridge.", distractors:["We pantry the homework.","He pantry the bus.","They pantry the cake."], art:"pantry"},
+
+  // benefit
+  {word:"benefit", prompt:"A 'benefit' is…", correct:"An advantage or helpful effect", distractors:["A punishment","A loud complaint","A risky gamble"], art:"heart"},
+  {word:"benefit", prompt:"Choose the correct usage of 'benefit'.", correct:"Regular exercise has many health benefits.", distractors:["We benefit the door by closing.","He benefit the bus by shouting.","They benefit the cake by eating."], art:"heart"},
+
+  // sundial
+  {word:"sundial", prompt:"A 'sundial' is…", correct:"A device that tells time using the sun’s shadow", distractors:["A clock powered by batteries","A calendar for lunar phases","A thermometer for outdoor heat"], art:"sun"},
+  {word:"sundial", prompt:"Pick the sentence that uses 'sundial' correctly.", correct:"The ancient garden had a stone sundial in the center.", distractors:["He sundial the homework.","They sundial the cake.","We sundial the bus."], art:"sun"},
+];
+
+/* ---------------------------
+   State
+---------------------------- */
+let order = [];
+let current = 0;
+let score = 0;
+let marks = 0;
+let streak = 0;
+let bestStreak = 0;
+let answered = 0;
+let startTime = null;
+let timerId = null;
+
+/* ---------------------------
+   Elements
+---------------------------- */
+const qIndexEl = document.getElementById('qIndex');
+const qTextEl  = document.getElementById('qText');
+const optionsEl= document.getElementById('options');
+const artWrap  = document.getElementById('artWrap');
+const feedback = document.getElementById('feedback');
+const nextBtn  = document.getElementById('nextBtn');
+const resetBtn = document.getElementById('resetBtn');
+const scoreEl  = document.getElementById('score');
+const totalEl  = document.getElementById('total');
+const timeEl   = document.getElementById('time');
+const streakEl = document.getElementById('streak');
+const accuracyEl = document.getElementById('accuracy');
+const marksEl  = document.getElementById('marks');
+const bonusEl  = document.getElementById('bonus');
+const barEl    = document.getElementById('bar');
+const summary  = document.getElementById('summary');
+const finalScore = document.getElementById('finalScore');
+const finalTime  = document.getElementById('finalTime');
+const finalAcc   = document.getElementById('finalAcc');
+const finalStreak= document.getElementById('finalStreak');
+const playAgain  = document.getElementById('playAgain');
+const confettiCanvas = document.getElementById('confetti');
+const ctx = confettiCanvas.getContext('2d');
+
+/* ---------------------------
+   Utility
+---------------------------- */
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+function formatTime(ms){
+  const s = Math.floor(ms/1000);
+  const m = Math.floor(s/60);
+  const r = s%60;
+  return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+}
+function updateProgress(){
+  const pct = (answered/QUESTIONS.length)*100;
+  barEl.style.width = pct + '%';
+}
+
+/* ---------------------------
+   Cartoon SVGs (inline)
+---------------------------- */
+const ICONS = {
+  book:`<svg class="svg-icon" viewBox="0 0 128 128">
+    <rect x="16" y="20" width="80" height="88" rx="8" fill="#ffd166" stroke="#333" stroke-width="3"/>
+    <path d="M96 28h16v72h-16" fill="#06d6a0" stroke="#333" stroke-width="3"/>
+    <line x1="28" y1="40" x2="84" y2="40" stroke="#333" stroke-width="3"/>
+    <line x1="28" y1="56" x2="84" y2="56" stroke="#333" stroke-width="3"/>
+    <line x1="28" y1="72" x2="84" y2="72" stroke="#333" stroke-width="3"/>
+    <circle cx="40" cy="96" r="6" fill="#ef476f"/>
+  </svg>`,
+  bulb:`<svg class="svg-icon" viewBox="0 0 128 128">
+    <circle cx="64" cy="48" r="28" fill="#ffd166" stroke="#333" stroke-width="3"/>
+    <rect x="52" y="76" width="24" height="20" rx="6" fill="#06d6a0" stroke="#333" stroke-width="3"/>
+    <line x1="64" y1="8" x2="64" y2="20" stroke="#ff9f1c" stroke-width="4"/>
+    <line x1="20" y1="48" x2="8" y2="48" stroke="#ff9f1c" stroke-width="4"/>
+    <line x1="108" y1="48" x2="120" y2="48" stroke="#ff9f1c" stroke-width="4"/>
+  </svg>`,
+  shoe:`<svg class="svg-icon" viewBox="0 0 128 128">
+    <path d="M20 80c20 0 30-20 44-20s20 20 44 20v12H20z" fill="#06d6a0" stroke="#333" stroke-width="3"/>
+    <circle cx="40" cy="76" r="4" fill="#333"/>
+    <circle cx="52" cy="72" r="4" fill="#333"/>
+    <circle cx="64" cy="68" r="4" fill="#333"/>
+  </svg>`,
+  steer:`<svg class="svg-icon" viewBox="0 0 128 128">
+    <circle cx="64" cy="64" r="36" fill="#ffd166" stroke="#333" stroke-width="3"/>
+    <rect x="60" y="20" width="8" height="20" fill="#ef476f"/>
+    <rect x="60" y="88" width="8" height="20" fill="#ef476f"/>
+    <rect x="20" y="60" width="20" height="8" fill="#ef476f"/>
+    <rect x="88" y="60" width="20" height="8" fill="#ef476f"/>
+  </svg>`,
+  eye:`<svg class="svg-icon" viewBox="0 0 128 128">
+    <path d="M12 64c16-24 40-32 52-32s36 8 52 32c-16 24-40 32-52 32S28 88 12 64z" fill="#a0e7e5" stroke="#333" stroke-width="3"/>
+    <circle cx="64" cy="64" r="14" fill="#333"/>
+    <circle cx="64" cy="64" r="6" fill="#fff"/>
+  </svg>`,
+  core:`<svg class="svg-icon" viewBox="0 0 128 128">
+    <circle cx="64" cy="64" r="36" fill="#ffd166" stroke="#333" stroke-width="3"/>
+    <circle cx="64" cy="64" r="16" fill="#ef476f"/>
+  </svg>`,
+  trophy:`<svg class="svg-icon" viewBox="0 0 128 128">
+    <rect x="52" y="24" width="24" height="60" rx="8" fill="#ffd166" stroke="#333" stroke-width="3"/>
+    <path d="M52 36H28c0 16 8 24 24 24" fill="none" stroke="#333" stroke-width="3"/>
+    <path d="M76 36h24c0 16-8 24-24 24" fill="none" stroke="#333" stroke-width="3"/>
+    <rect x="44" y="84" width="40" height="12" fill="#06d6a0"/>
+  </svg>`,
+  launch:`<svg class="svg-icon" viewBox="0 0 128 128">
+    <path d="M64 16l16 24-16 8-16-8z" fill="#ef476f" stroke="#333" stroke-width="3"/>
+    <path d="M64 48l0 40" stroke="#333" stroke-width="3"/>
+    <path d="M64 88c-8 8-16 12-24 12 8-8 12-16 12-24" stroke="#06d6a0" stroke-width="3" fill="none"/>
+  </svg>`,
+  hand:`<svg class="svg-icon" viewBox="0 0 128 128">
+    <path d="M40 80c0-20 8-36 16-36s8 12 8 20c0-12 8-20 16-20s8 16 8 28c0 16-16 28-32 28S40 96 40 80z" fill="#ffd166" stroke="#333" stroke-width="3"/>
+  </svg>`,
+  brain:`<svg class="svg-icon" viewBox="0 0 128 128">
+    <ellipse cx="48" cy="64" rx="24" ry="20" fill="#ef476f" stroke="#333" stroke-width="3"/>
+    <ellipse cx="80" cy="64" rx="24" ry="20" fill="#ef476f" stroke="#333" stroke-width="3"/>
+    <path d="M64 44v40" stroke="#333" stroke-width="3"/>
+  </svg>`,
+  cloud:`<svg class="svg-icon" viewBox="0 0 128 128">
+    <circle cx="48" cy="64" r="20" fill="#a0e7e5"/>
+    <circle cx="72" cy="60" r="24" fill="#a0e7e5"/>
+    <circle cx="92" cy="68" r="16" fill="#a0e7e5"/>
+    <rect x="32" y="72" width="72" height="16" rx="8" fill="#a0e7e5"/>
+  </svg>`,
+  link:`<svg class="svg-icon" viewBox="0 0 128 128">
+    <path d="M44 84c-10 0-18-8-18-18s8-18 18-18h16" stroke="#333" stroke-width="3" fill="none"/>
+    <path d="M84 44c10 0 18 8 18 18s-8 18-18 18H68" stroke="#333" stroke-width="3" fill="none"/>
+    <rect x="56" y="56" width="16" height="16" rx="6" fill="#06d6a0"/>
+  </svg>`,
+  pantry:`<svg class="svg-icon" viewBox="0 0 128 128">
+    <rect x="28" y="24" width="72" height="80" rx="8" fill="#ffd166" stroke="#333" stroke-width="3"/>
+    <rect x="36" y="36" width="56" height="16" fill="#fff"/>
+    <rect x="36" y="56" width="56" height="16" fill="#fff"/>
+    <rect x="36" y="76" width="56" height="16" fill="#fff"/>
+  </svg>`,
+  heart:`<svg class="svg-icon" viewBox="0 0 128 128">
+    <path d="M64 104c-24-16-40-28-40-44 0-12 10-22 22-22 10 0 16 6 18 10 2-4 8-10 18-10 12 0 22 10 22 22 0 16-16 28-40 44z" fill="#ef476f" stroke="#333" stroke-width="3"/>
+  </svg>`,
+  sun:`<svg class="svg-icon" viewBox="0 0 128 128">
+    <circle cx="64" cy="64" r="24" fill="#ffd166" stroke="#333" stroke-width="3"/>
+    <line x1="64" y1="16" x2="64" y2="32" stroke="#ff9f1c" stroke-width="4"/>
+    <line x1="64" y1="96" x2="64" y2="112" stroke="#ff9f1c" stroke-width="4"/>
+    <line x1="16" y1="64" x2="32" y2="64" stroke="#ff9f1c" stroke-width="4"/>
+    <line x1="96" y1="64" x2="112" y2="64" stroke="#ff9f1c" stroke-width="4"/>
+  </svg>`
+};
+
+/* ---------------------------
+   Sound: Applause & Crying (synth)
+---------------------------- */
+let audioCtx;
+function ensureAudio(){
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+}
+function playApplause(){
+  ensureAudio();
+  // Crowd-like noise burst with envelopes
+  const duration = 1.2;
+  const bufferSize = audioCtx.sampleRate * duration;
+  const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for(let i=0;i<bufferSize;i++){
+    // pink-ish noise
+    data[i] = (Math.random()*2-1 + Math.random()*2-1 + Math.random()*2-1)/3 * (1 - i/bufferSize);
+  }
+  const src = audioCtx.createBufferSource();
+  src.buffer = buffer;
+  const gain = audioCtx.createGain();
+  gain.gain.value = 0.6;
+  src.connect(gain).connect(audioCtx.destination);
+  src.start();
+  // Add claps (short bursts)
+  for(let k=0;k<4;k++){
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'square';
+    osc.frequency.value = 600 + Math.random()*200;
+    g.gain.setValueAtTime(0, audioCtx.currentTime + 0.2*k);
+    g.gain.linearRampToValueAtTime(0.6, audioCtx.currentTime + 0.2*k + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2*k + 0.18);
+    osc.connect(g).connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime + 0.2*k);
+    osc.stop(audioCtx.currentTime + 0.2*k + 0.2);
+  }
+}
+function playCrying(){
+  ensureAudio();
+  // Sobbing-like descending tones + noise
+  for(let k=0;k<2;k++){
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(660, audioCtx.currentTime + 0.3*k);
+    osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.3*k + 0.6);
+    g.gain.setValueAtTime(0, audioCtx.currentTime + 0.3*k);
+    g.gain.linearRampToValueAtTime(0.5, audioCtx.currentTime + 0.3*k + 0.1);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3*k + 0.7);
+    osc.connect(g).connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime + 0.3*k);
+    osc.stop(audioCtx.currentTime + 0.3*k + 0.7);
+  }
+  // Breath/noise
+  const duration = 0.8;
+  const bufferSize = audioCtx.sampleRate * duration;
+  const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for(let i=0;i<bufferSize;i++){
+    data[i] = (Math.random()*2-1) * (1 - i/bufferSize);
+  }
+  const src = audioCtx.createBufferSource();
+  src.buffer = buffer;
+  const gain = audioCtx.createGain();
+  gain.gain.value = 0.2;
+  src.connect(gain).connect(audioCtx.destination);
+  src.start();
+}
+
+/* ---------------------------
+   Confetti
+---------------------------- */
+let confettiPieces = [];
+function resizeCanvas(){
+  confettiCanvas.width = window.innerWidth;
+  confettiCanvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function spawnConfetti(){
+  confettiPieces = [];
+  for(let i=0;i<120;i++){
+    confettiPieces.push({
+      x: Math.random()*confettiCanvas.width,
+      y: -10 - Math.random()*200,
+      s: 2 + Math.random()*4,
+      c: ['#22c55e','#84cc16','#06b6d4','#f59e0b','#ef4444'][Math.floor(Math.random()*5)],
+      vx: -1 + Math.random()*2,
+      vy: 2 + Math.random()*3,
+      r: Math.random()*Math.PI
+    });
+  }
+  animateConfetti(1200);
+}
+function animateConfetti(ms){
+  const start = performance.now();
+  function frame(t){
+    const elapsed = t - start;
+    ctx.clearRect(0,0,confettiCanvas.width, confettiCanvas.height);
+    confettiPieces.forEach(p=>{
+      p.x += p.vx;
+      p.y += p.vy;
+      p.r += 0.05;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.r);
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*2);
+      ctx.restore();
+    });
+    if(elapsed < ms) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------------------------
+   Render
+---------------------------- */
+function renderQuestion(){
+  const q = QUESTIONS[order[current]];
+  qIndexEl.textContent = `Q${current+1}/${QUESTIONS.length}`;
+  qTextEl.textContent = q.prompt;
+  artWrap.innerHTML = ICONS[q.art] || ICONS.book;
+
+  const opts = shuffle([q.correct, ...q.distractors]).map((text, idx)=>({
+    text, letter:String.fromCharCode(65+idx), isCorrect: text===q.correct
+  }));
+  optionsEl.innerHTML = '';
+  opts.forEach(opt=>{
+    const div = document.createElement('button');
+    div.className = 'option';
+    div.innerHTML = `<div class="opt-letter">${opt.letter}</div><div>${opt.text}</div>`;
+    div.addEventListener('click', ()=>handleAnswer(div, opt.isCorrect));
+    optionsEl.appendChild(div);
+  });
+  feedback.classList.add('hidden');
+  nextBtn.disabled = true;
+  updateProgress();
+}
+
+function handleAnswer(el, isCorrect){
+  // prevent multiple answers
+  if([...optionsEl.children].some(c=>c.classList.contains('correct') || c.classList.contains('wrong'))) return;
+
+  answered++;
+  if(isCorrect){
+    el.classList.add('correct');
+    score++;
+    streak++;
+    bestStreak = Math.max(bestStreak, streak);
+    marks += 1; // base mark per correct
+    feedback.textContent = "Mr.Emil is proud of you";
+    feedback.className = 'feedback good';
+    playApplause();
+    spawnConfetti();
+    // time bonus: faster answers yield extra marks
+    const elapsed = Date.now() - startTime;
+    const perQ = elapsed / answered;
+    const bonus = perQ < 6000 ? 1 : 0; // bonus if avg < 6s per question
+    marks += bonus;
+    bonusEl.textContent = bonus;
+  }else{
+    el.classList.add('wrong');
+    streak = 0;
+    feedback.textContent = "study hard, please";
+    feedback.className = 'feedback bad';
+    playCrying();
+    bonusEl.textContent = 0;
+  }
+  // mark other options
+  const q = QUESTIONS[order[current]];
+  [...optionsEl.children].forEach(btn=>{
+    const text = btn.textContent.slice(1).trim();
+    if(text === q.correct) btn.classList.add('correct');
+    btn.disabled = true;
+  });
+
+  // update stats
+  scoreEl.textContent = score;
+  streakEl.textContent = streak;
+  marksEl.textContent = marks;
+  const acc = Math.round((score/answered)*100);
+  accuracyEl.textContent = isNaN(acc) ? '0%' : acc + '%';
+
+  feedback.classList.remove('hidden');
+  nextBtn.disabled = false;
+
+  // auto-advance after short delay
+  setTimeout(()=>{ if(!nextBtn.disabled) nextBtn.click(); }, 1200);
+}
+
+function nextQuestion(){
+  if(current < QUESTIONS.length-1){
+    current++;
+    renderQuestion();
+  }else{
+    endQuiz();
+  }
+}
+
+function startTimer(){
+  startTime = Date.now();
+  if(timerId) clearInterval(timerId);
+  timerId = setInterval(()=>{
+    const elapsed = Date.now() - startTime;
+    timeEl.textContent = formatTime(elapsed);
+  }, 250);
+}
+
+function resetQuiz(){
+  order = shuffle([...Array(QUESTIONS.length).keys()]);
+  current = 0;
+  score = 0;
+  marks = 0;
+  streak = 0;
+  bestStreak = 0;
+  answered = 0;
+  scoreEl.textContent = score;
+  streakEl.textContent = streak;
+  accuracyEl.textContent = '0%';
+  marksEl.textContent = marks;
+  bonusEl.textContent = 0;
+  summary.classList.add('hidden');
+  document.getElementById('card').classList.remove('hidden');
+  totalEl.textContent = QUESTIONS.length;
+  startTimer();
+  renderQuestion();
+}
+
+function endQuiz(){
+  clearInterval(timerId);
+  document.getElementById('card').classList.add('hidden');
+  summary.classList.remove('hidden');
+  finalScore.textContent = score;
+  finalTime.textContent = timeEl.textContent;
+  finalAcc.textContent = accuracyEl.textContent;
+  finalStreak.textContent = bestStreak;
+  spawnConfetti();
+}
+
+/* ---------------------------
+   Events
+---------------------------- */
+nextBtn.addEventListener('click', nextQuestion);
+resetBtn.addEventListener('click', resetQuiz);
+playAgain.addEventListener('click', resetQuiz);
+
+/* ---------------------------
+   Init
+---------------------------- */
+resetQuiz();
+</script>
+</body>
+</html>
